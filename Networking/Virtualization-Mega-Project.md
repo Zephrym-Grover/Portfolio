@@ -1,74 +1,77 @@
-# Virtualization Mega - Project for CITA 320
-
-## THE PLAN
-
-### Scenario: AD/DHCP/DNS/File domain + pfSense HAProxy load-balanced Apache web tier
-
-Or... Active Directory, DHCP, and DNS are handled by a Windows server. PFSense handles firewalling, routing, and load balancing for two Apache Web Servers hosting a website (no clue what I want to host yet)
+# Virtualized Environment For HAProxy Web Servers
 
 
+## Project Overview
 
-Project Overview
+### Network Diagram (used Claude to help with image generation)
+<img width="637" height="492" alt="image" src="https://github.com/user-attachments/assets/4e31102d-e9bf-498f-a9dc-49ba249fc154" />
 
-Purpose: 
+### Purpose: 
 To Create a load-balanced web server environment with automatic failover.
 
-Scope:
+### Scope:
 This project will load-balance two Apache servers using PfSense HAProxy to cycle requests in round-robin fashion. When a client accesses the website, the website should display information at the bottom based on which server is being used to serve the client the information.
 It should also have a way of ensuring that changes made to one are made to the other, so that they are functionally the same website.  It will also have automatic failover, ensuring that if one server fails, the other takes over.
 
-Deliverables
-1. Network diagram showing devices, IP addresses, services, and data flow
+### Implementation Timeline:
+<img width="340" height="1001" alt="image" src="https://github.com/user-attachments/assets/a97b99b7-7782-40a7-909d-b7b04aeb2196" />
 
-1. Network panel showing dual-NIC setup
+## Step I - Create Virtual Machines
 
-Image: Virtual hardware panel of Windows Server 2025 "Stoic". Dual-NIC configuration is highlighted.
-1. ipconfig /all showing logical dual NIC setup
+- [x] Create Windows Server 2025 VM
+- [x] Create two Ubuntu Server VMs
+Ruffnut:
+<img width="687" height="482" alt="image" src="https://github.com/user-attachments/assets/3f15a0b9-8b03-4f8f-856a-4dd4e8b870d2" />
 
-Image: PowerShell command from Stoic showing two NICs before configuration
-1. vmPing screenshot from server demonstrating network connectivity
+Image: Creating an account for an Ubuntu install
+Tuffnut:
+<img width="686" height="485" alt="image" src="https://github.com/user-attachments/assets/7c430874-a528-46c7-8c63-56b3d47afc70" />
 
-Image: VMPing showing connectivity between Stoic, Astrid, Ruffnut and Tuffnut (using DHCP IPs), Hiccup, and external internet
-1. Screenshot of Domain Controller set up to run DHCP, DNS, ADDS, and RRAS
+Image: Creating an account for second Ubuntu install
 
-Image: Stoic DC with ADDS, RRAS, DHCP, and DNS
-1. ruffnut & tuffnut successfully resolving google.com
-RUFFNUT
+- [x] Create pfSense VM
+- [x] Create Windows 11 Client Computer VM
+### All virtual machines were created using Proxmox VE
 
-Image: Ruffnut displaying it's DNS server is 192.168.1.1 (stoic's IP)
+## Step II - Configure Windows Server
 
-Image: Ruffnut resolving Google.com using 192.168.1.1 as its DNS server
+- [x] Promote to Domain Controller
+<img width="925" height="453" alt="image" src="https://github.com/user-attachments/assets/0e9d2e03-8dfa-4b1c-b22d-568032a1bf99" />
 
-Image: Ruffnut joined to domain and resolving the name of the Stoic via Stoic's DNS server
-TUFFNUT
+Image: Promoting Server "Stoic" to Domain controller via PowerShell
 
-Image: Tuffnut displaying it's DNS server is 192.168.1.1 (stoic's IP)
+- [x] Install ADDS services
+- [x] Install DHCP
+- [x] Install DNS
+- [x] Configure "Spark NIC" to access outside internet
+<img width="497" height="142" alt="image" src="https://github.com/user-attachments/assets/b8bfb0b9-4f5f-4620-9074-9dab387398f4" />
 
-Image: Ruffnut resolving Google.com using 192.168.1.1 as its DNS server
+Image: Network settings for "Spark" NIC
 
-Image: Ruffnut joined to domain and resolving the name of the Stoic via Stoic's DNS server
+- [x] Configure "Gas NIC" to 192.168 private address space
+<img width="440" height="117" alt="image" src="https://github.com/user-attachments/assets/89f762da-272c-4d6a-8c8f-8032f24c15d5" />
+
+Image: Network settings for "Gas" NIC
+
+- [x] Install RRAS
+<img width="771" height="91" alt="image" src="https://github.com/user-attachments/assets/9d9e5a02-55a6-42fe-a5a8-06f36b9efade" />
 
 
-1. Screenshot of DHCP scope configuration (exclude 1.1-1.99)
+- [x] Configure DHCP scope (make sure to exclude 1.1-1.99)
+<img width="710" height="60" alt="image" src="https://github.com/user-attachments/assets/d031fa1e-c7f4-4b89-8f3a-3251df916bdd" />
 
-Image: Stoic's DHCP scope for Hiccup and other client computers
+Image: DHCP scope on test version of Tuffnut
+<img width="495" height="178" alt="image" src="https://github.com/user-attachments/assets/e03b4ecf-105c-42d0-881c-6b4daaa8aa2b" />
 
-1. Screenshot of Hiccup in Active Directory Users & Computers
+- [x] join Hiccup to domain via DHCP lease
 
-Image: Hiccup joined to the grover596.local domain (Hiccup side)
 
-Image: Hiccup in Active Directory Users & Computers
+- [x] Verify connectivity with vmPing
 
-Image: Hiccup showing up in a Get-ADcomputer command
+<img width="657" height="330" alt="image" src="https://github.com/user-attachments/assets/d093c20b-7101-4af7-a001-7145f13f4b09" />
 
-1. Screenshot of PfSense Firewall rules w/ deny all rule at the bottom
 
-Image: pfSense w/ deny all rule at bottom
 
-1. Screenshot of HAProxy setup on PfSense
 
-Screenshot of Apache pool (Tuffnut was broken in this screenshot but fixed later)
-
-1. Screenshot of PHP hostname on Apache side
 
 
