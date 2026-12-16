@@ -61,6 +61,7 @@ Image: Network settings for "Gas" NIC
 <img width="710" height="60" alt="image" src="https://github.com/user-attachments/assets/d031fa1e-c7f4-4b89-8f3a-3251df916bdd" />
 
 Image: DHCP scope on test version of Tuffnut
+
 <img width="495" height="178" alt="image" src="https://github.com/user-attachments/assets/e03b4ecf-105c-42d0-881c-6b4daaa8aa2b" />
 
 - [x] join Hiccup to domain via DHCP lease
