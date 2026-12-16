@@ -1,11 +1,11 @@
 # Docker Deployment & Redis Failover | CITA 320 Final Exam - Hands-on
 
-CITA 320 Final Exam
-Zephrym Grover
-SUNY Morrisville
-CITA 320: Network Administration
-Professor Chen
-12/8/2026
+CITA 320 Final Exam | 
+Zephrym Grover | 
+SUNY Morrisville | 
+CITA 320: Network Administration | 
+Professor Chen | 
+12/8/2026 | 
 
 ### Overview:
 
