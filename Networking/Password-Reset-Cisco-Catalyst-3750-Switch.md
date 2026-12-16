@@ -26,5 +26,9 @@ The setup I used was a laptop using PuTTY terminal emulation software. I plugged
 
 The proper emulation speed for this procedure, and most other procedures involving terminal emulation and this switch is 9600 Baud. When I opened my emulation software, this was the default.
 
+### Step 3.) Power Off The Switch
+
+I had my lab partner go into the switching room and power off the switch. The Cisco switch we were using had a power button at the very back of the switch, and the light to see if it was powered off and booting back up was on the front, and it was physically impossible to look from one side of the rack to the other. I was at the front side, and I gave him a thumbs-up when the switch started to boot up again. 
+
 
 
