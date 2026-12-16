@@ -20,6 +20,7 @@ For my CITA 320 Final Exam, I was tasked with deploying a set of Docker machines
 Instructor stated that we should create two blank Linux servers prior to the final exam. Mine were both cloned from my "Tuffnut" Apache VM (See Virtualization Project). This meant that it was mostly blank, but did require the following commands to return to a blank canvas:
 
 sudo systemctl stop apache2
+
 sudo nano /etc/50-cloud-ini/ens18.yaml
 
 In the ens18.yaml file, remove the existing static IP address and allow for IPv4 DHCP addresses. This allows it to connect to the outside internet for the package downloads.
