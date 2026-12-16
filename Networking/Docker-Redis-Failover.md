@@ -11,6 +11,13 @@ Professor Chen |
 
 For my CITA 320 Final Exam, I was tasked with deploying a set of Docker machines. One was 
 
+### Tools Used:
+
+1.) Proxmox Virtual Environment
+
+2.) Ubuntu Linux Server x2
+
+3.) ClickPaste (This saved SOOOO much time on the exam, mainly because it allowed me to cowork with Claude and paste Claude's output directly into my terminal.
 
 ### Step 1: Network Environment Setup
 
