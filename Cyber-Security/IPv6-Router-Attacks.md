@@ -28,6 +28,7 @@ In this lab, I created a false IPv6 Router Advertisement with my Kali machine, s
 ## Step 1: Baseline Assessment
 Part 1: Baseline IPv6 Assessment On Windows: 
 ipconfig /all 
+
   <img width="560" height="256" alt="image" src="https://github.com/user-attachments/assets/aee0f27d-bd8a-43fd-9bf2-ec9453f6c892" />
 
 Where I am located in the United States, most networks use IPv4 by default. In other parts of the world, IPv6 is the more prominent addressing system. Most devices in the US are built to handle both IPv4 and IPv6. This is how I have an IPv4 address and default gateway, but a link-local address as well.
